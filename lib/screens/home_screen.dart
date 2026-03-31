@@ -21,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final double _radius = 200.0;
   final List<Map<String, dynamic>> _fairs = [
     {"name": "Southern Education Fair", "lat": 1.5336, "lng": 103.6819, "points": 10},
+    {"name": "UTM Campus Career Day", "lat": 1.5799, "lng": 103.6008, "points": 30},
     {"name": "JB Career Expo", "lat": 1.4927, "lng": 103.7414, "points": 15},
     {"name": "Skudai Job Fair", "lat": 1.5461, "lng": 103.6420, "points": 20},
     {"name": "Eco Palladium Career Hub", "lat": 1.5794, "lng": 103.7381, "points": 25},
@@ -141,7 +142,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   mapController: _mapController,
                   options: MapOptions(initialCenter: _currentP!, initialZoom: 13),
                   children: [
-                    TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+                    TileLayer(
+                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.example.btpr2043_labassignment2', 
+                    ),
                     if (_nearestFair != null)
                       CircleLayer(circles: [
                         CircleMarker(
